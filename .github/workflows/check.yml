@@ -1,0 +1,19 @@
+name: Check FlowAtlas
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - run: for f in src/*.js tests/*.cjs tools/*.cjs; do node --check "$f"; done
+      - run: npm run portable
+      - run: npm pack --dry-run

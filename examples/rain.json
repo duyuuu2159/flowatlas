@@ -1,0 +1,143 @@
+{
+  "format": "FlowAtlas",
+  "version": 1,
+  "title": "Where the rain goes",
+  "unit": "m³",
+  "stages": [
+    "Catchment",
+    "Storage",
+    "Treatment",
+    "End use"
+  ],
+  "rows": [
+    [
+      "Rooftops",
+      "Blue tank",
+      "3000"
+    ],
+    [
+      "Rooftops",
+      "Cisterns",
+      "1400"
+    ],
+    [
+      "Courtyards",
+      "Blue tank",
+      "600"
+    ],
+    [
+      "Courtyards",
+      "Cisterns",
+      "1900"
+    ],
+    [
+      "Parkland",
+      "Cisterns",
+      "650"
+    ],
+    [
+      "Parkland",
+      "Wetlands",
+      "1150"
+    ],
+    [
+      "Streets",
+      "Wetlands",
+      "1300"
+    ],
+    [
+      "Blue tank",
+      "UV plant",
+      "3200"
+    ],
+    [
+      "Blue tank",
+      "Sand beds",
+      "400"
+    ],
+    [
+      "Cisterns",
+      "UV plant",
+      "700"
+    ],
+    [
+      "Cisterns",
+      "Sand beds",
+      "2900"
+    ],
+    [
+      "Cisterns",
+      "Biofilter",
+      "200"
+    ],
+    [
+      "Wetlands",
+      "Sand beds",
+      "500"
+    ],
+    [
+      "Wetlands",
+      "Biofilter",
+      "1950"
+    ],
+    [
+      "UV plant",
+      "Apartments",
+      "3100"
+    ],
+    [
+      "UV plant",
+      "Schools",
+      "800"
+    ],
+    [
+      "Sand beds",
+      "Schools",
+      "1150"
+    ],
+    [
+      "Sand beds",
+      "Gardens",
+      "2650"
+    ],
+    [
+      "Biofilter",
+      "Gardens",
+      "500"
+    ],
+    [
+      "Biofilter",
+      "River",
+      "1700"
+    ]
+  ],
+  "order": [
+    [
+      "Rooftops",
+      "Courtyards",
+      "Parkland",
+      "Streets"
+    ],
+    [
+      "Blue tank",
+      "Cisterns",
+      "Wetlands"
+    ],
+    [
+      "UV plant",
+      "Sand beds",
+      "Biofilter"
+    ],
+    [
+      "Apartments",
+      "Schools",
+      "Gardens",
+      "River"
+    ]
+  ],
+  "palette": "estuary",
+  "bend": 50,
+  "opacity": 56,
+  "values": true,
+  "flags": true
+}

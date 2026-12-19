@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>FlowAtlas · Sankey studio</title>
+  <link rel="stylesheet" href="src/style.css">
+  <script defer src="src/engine.js"></script>
+  <script defer src="src/projects.js"></script>
+  <script defer src="src/chart.js"></script>
+  <script defer src="src/ui.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="brand">
+      <svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34" fill="none">
+        <path d="M2 4h7c8 0 9 14 17 14h6v11h-6C14 29 15 15 8 15H2Z" fill="#6750ea"/>
+        <path d="M2 20h6c7 0 9-16 19-16h5v10h-5C20 14 19 30 8 30H2Z" fill="#0db6b1"/>
+        <path d="M13.5 17.3c2.7-2.7 4.1-6.7 6.4-9.3l6.5 6c-4.5.3-6.7 6-8.9 9.4Z" fill="#245df0"/>
+      </svg>
+      FlowAtlas
+    </div>
+    <nav class="actions" aria-label="Project" data-name="project">
+      <button id="examples" data-name="examples"><i data-icon="grid"></i><span data-t="examples"></span></button>
+      <span class="spacer"></span>
+      <button id="lang"><i data-icon="globe"></i><span></span></button>
+      <button id="open" data-name="openHelp"><i data-icon="folder"></i><span data-t="open"></span></button>
+      <input type="file" id="file" accept=".csv,.tsv,.json" hidden>
+      <button id="save" data-name="saveHelp"><i data-icon="save"></i><span data-t="save"></span></button>
+      <button class="dark" id="export" data-name="export"><i data-icon="download"></i><span data-t="export"></span></button>
+    </nav>
+  </header>
+  <main id="workspace">
+    <section class="studio" data-name="canvas">
+      <div class="sheet">
+        <header class="heading">
+          <div class="heading-text">
+            <h1><button id="rename" data-name="rename"><span></span><i data-icon="pencil"></i></button></h1>
+            <p id="meta"></p>
+          </div>
+          <button class="primary" id="edit" data-name="edit"><i data-icon="table"></i><span data-t="edit"></span></button>
+        </header>
+        <div id="viewport"><div id="chart"></div></div>
+        <div id="summary"></div>
+      </div>
+      <div class="canvas-tools">
+        <div class="history">
+          <button id="undo" data-name="undo"><i data-icon="undo"></i></button>
+          <button id="redo" data-name="redo"><i data-icon="redo"></i></button>
+        </div>
+        <span id="instructions"></span>
+        <button id="expand" data-name="expand"><i data-icon="expand"></i><span data-t="expand"></span></button>
+      </div>
+    </section>
+    <aside id="panel">
+      <div class="tabs">
+        <button id="designTab" aria-controls="design" aria-pressed="true"><i data-icon="sliders"></i><span data-t="design"></span></button>
+        <button id="auditTab" aria-controls="audit" aria-pressed="false"><i data-icon="balance"></i><span data-t="audit"></span><b id="count"></b></button>
+      </div>
+      <section id="design">
+        <div class="settings">
+          <h2 data-t="palette"></h2>
+          <div id="palettes"></div>
+        </div>
+        <div class="settings">
+          <h2 data-t="flow"></h2>
+          <label class="range"><span data-t="bend"></span><output id="bendVal" for="bend"></output>
+            <input type="range" min="10" max="80" step="1" id="bend">
+          </label>
+          <label class="range"><span data-t="opacity"></span><output id="opacityVal" for="opacity"></output>
+            <input type="range" min="15" max="95" step="1" id="opacity">
+          </label>
+          <label class="switch"><span data-t="values"></span><input type="checkbox" id="values"></label>
+          <label class="switch"><span data-t="flags"></span><input type="checkbox" id="flags"></label>
+        </div>
+        <div class="settings">
+          <h2 data-t="stages"></h2>
+          <div id="stages"></div>
+        </div>
+      </section>
+      <section id="audit" hidden></section>
+    </aside>
+  </main>
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <header><h2 id="dialogTitle"></h2><button id="close" data-name="close"><i data-icon="close"></i></button></header>
+    <div id="body"></div>
+    <p role="alert" id="problem" hidden></p>
+    <footer id="footer"></footer>
+  </dialog>
+  <div id="tooltip" hidden></div>
+  <div role="status" id="notice" hidden></div>
+  <noscript>Enable JavaScript to use FlowAtlas. 请开启 JavaScript 后使用。</noscript>
+</body>
+</html>

@@ -1,0 +1,16 @@
+source,target,value
+Bakers,Pantry,56.5
+Bakers,Pantry,8.25
+Bakers,Kitchen,10.25
+Fruit carts,Pantry,65
+Fruit carts,Kitchen,50.5
+"Alley, East",Kitchen,69
+Noodle bar,Kitchen,42
+Noodle bar,Compost,18
+Greengrocers,Kitchen,64
+Greengrocers,Compost,37
+Pantry,Shelter,100
+Pantry,Lunch club,29.75
+Kitchen,Shelter,61
+Kitchen,Lunch club,174.75
+Compost,Town farm,55

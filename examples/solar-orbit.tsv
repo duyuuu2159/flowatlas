@@ -1,0 +1,10 @@
+source	target	value
+Port	Regulator	62
+Starboard	Regulator	54
+Starboard	Heaters	10
+Regulator	Camera	37
+Regulator	Radio	25
+Regulator	Cells	54
+Cells	Radio	21
+Cells	Heaters	24
+Cells	Losses	9

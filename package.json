@@ -1,0 +1,16 @@
+{
+  "name": "flowatlas",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "FlowAtlas contributors",
+  "description": "Design, audit and export Sankey diagrams in a bilingual offline studio.",
+  "main": "src/engine.js",
+  "files": ["src/", "tools/", "index.html", "examples/", "docs/", "README.zh-CN.md"],
+  "keywords": ["sankey", "flow", "diagram", "visualization", "csv", "offline"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/engine.test.cjs tests/project.test.cjs",
+    "portable": "node tools/inline.cjs",
+    "test:browser": "node tests/browser.cjs"
+  }
+}
