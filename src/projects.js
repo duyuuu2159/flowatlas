@@ -178,5 +178,30 @@
       }
     };
   }
-  return { palettes, stories, validate, fromRows, read, example, replaceRows, move, colors, history };
+  function balanceCSV(project, lang = "en") {
+    const p = validate(project);
+    const g = E.graph(p.rows, p.order);
+    const zh = lang === "zh" || lang === "zh-CN";
+    const kinds = zh ? { source: "来源", sink: "终点", balanced: "平衡", loss: "损耗", gap: "缺口" }
+      : { source: "Source", sink: "Sink", balanced: "Balanced", loss: "Loss", gap: "Gap" };
+    const fields = zh ? ["阶段序号", "阶段", "节点", "状态", "单位", "流入", "流出", "差额（流入减流出）", "流入行号", "流出行号"]
+      : ["Stage number", "Stage", "Node", "Status", "Unit", "In", "Out", "In minus out", "Incoming rows", "Outgoing rows"];
+    const records = ids => ids.flatMap(id => g.links[id].records).sort((a, b) => a - b).join("; ");
+    const cell = text => {
+      // User labels are text, never spreadsheet expressions. Keep numeric deltas numeric.
+      const safe = /^[\s\p{Cf}]*[=+\-@＝＋－＠]/u.test(text) ? "'" + text : text;
+      return /[",\r\n]/.test(safe) ? '"' + safe.replaceAll('"', '""') + '"' : safe;
+    };
+    const lines = [fields.join(",")];
+    for (const [index, ids] of g.columns.entries()) {
+      for (const id of ids) {
+        const n = g.nodes[id];
+        lines.push([index + 1, cell(p.stages[index]), cell(n.name), kinds[n.kind], cell(p.unit),
+          E.decimal(n.input), E.decimal(n.output), n.input && n.output ? E.decimal(n.delta) : "",
+          records(n.incoming), records(n.outgoing)].join(","));
+      }
+    }
+    return "\uFEFF" + lines.join("\r\n") + "\r\n";
+  }
+  return { palettes, stories, validate, fromRows, read, example, replaceRows, move, colors, history, balanceCSV };
 });

@@ -485,7 +485,13 @@
     const option = (format, key, scale) => '<button class="option" id="' + format +
       '"><span><b>' + format.toUpperCase() + "</b><small>" + t(key) + " · " + art.width * scale +
       " × " + art.height * scale + " px</small></span>" + icon("download") + "</button>";
-    modal("export", option("svg", "vector", 1) + option("png", "raster", 2) + "<p>" + t("exportHelp") + "</p>");
+    const balance = '<button class="option" id="balanceCSV"><span><b>CSV</b><small>' +
+      t("balanceSheet") + "</small></span>" + icon("download") + "</button>";
+    modal("export", option("svg", "vector", 1) + option("png", "raster", 2) + balance + "<p>" + t("exportHelp") + "</p>");
+    $("balanceCSV").onclick = () => {
+      download(new Blob([P.balanceCSV(project(), lang)], { type: "text/csv;charset=utf-8" }), ".balance.csv");
+      dialog.close();
+    };
     $("svg").onclick = () => { download(blob, ".svg"); dialog.close(); };
     $("png").onclick = async () => {
       const el = $("png");

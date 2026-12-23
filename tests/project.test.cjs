@@ -48,6 +48,32 @@ test("stage caption count and title/unit lengths are enforced", () => {
 test("unknown project properties are discarded, not copied into state", () => {
   assert.deepEqual(P.validate({ ...p, hidden: [123], script: "<script>" }), p);
 });
+test("Chinese node balances have numeric deltas and exact editor row numbers", () => {
+  const csv = P.balanceCSV(P.example("rain", "zh"), "zh");
+  assert.ok(csv.startsWith("\uFEFF阶段序号,阶段,节点,状态,单位,流入,流出,"));
+  const lines = csv.trimEnd().split("\r\n");
+  assert.equal(lines.length, 15);
+  assert.ok(lines.includes("2,蓄水,蓄水池,损耗,m³,3950,3800,150,2; 4; 5,10; 11; 12"));
+  assert.ok(lines.includes("3,净化,生物过滤,缺口,m³,2150,2200,-50,12; 14,19; 20"));
+  assert.ok(lines.includes("1,集水,屋顶,来源,m³,0,4400,,,1; 2"));
+  assert.ok(lines.includes("4,用途,河流,终点,m³,1700,0,,20,"));
+});
+test("balance CSV keeps duplicate and interleaved record ids, sort order and thousandths", () => {
+  const q = P.fromRows([["A","B","0.01"],["D","B","0.002"],["A","B","0.003"],["B","C","0.016"]], "Totals");
+  const r = P.move(q, 0, "D", 0);
+  const before = JSON.stringify(r);
+  const lines = P.balanceCSV(r).split("\r\n");
+  assert.equal(lines[1], "1,,D,Source,,0,0.002,,,2");
+  assert.equal(lines[3], "2,,B,Gap,,0.015,0.016,-0.001,1; 2; 3,4");
+  assert.equal(JSON.stringify(r), before);
+});
+test("quotes and protects spreadsheet labels without changing a balanced zero", () => {
+  const q = P.fromRows([['=A, "B"', "@X", "2"], ["@X", "End", "2"]], "Totals", "+kg");
+  q.stages[0] = "-Test";
+  const csv = P.balanceCSV(q);
+  assert.ok(csv.includes("1,'-Test,\"'=A, \"\"B\"\"\",Source,'+kg,0,2,,,1\r\n"));
+  assert.ok(csv.includes("2,,'@X,Balanced,'+kg,2,2,0,1,2\r\n"));
+});
 test("manually ranked nodes preserve stage membership, color, and original source rows", () => {
   const q = P.move(p, 0, "Rooftops", 3);
   assert.deepEqual(q.order[0], ["Courtyards", "Parkland", "Streets", "Rooftops"]);
@@ -146,6 +172,28 @@ test("portable builder embeds sources and license and refuses overwrite or wrong
   } finally {
     if (fs.existsSync(file)) fs.unlinkSync(file);
     fs.rmdirSync(dir);
+  }
+});
+test("portable builder prints help and rejects extra arguments cleanly", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "flowatlas-cli-"));
+  const script = path.join(root, "tools/inline.cjs");
+  const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: "utf8" });
+  try {
+    const help = run("--help");
+    assert.equal(help.status, 0, help.stderr);
+    assert.match(help.stdout, /Usage: node tools\/inline\.cjs/);
+    assert.equal(help.stderr, "");
+    const first = path.join(dir, "kept.html"), ignored = path.join(dir, "ignored.html");
+    const extra = run(first, ignored);
+    assert.equal(extra.status, 2);
+    assert.equal(extra.stdout, "");
+    assert.match(extra.stderr, /Expected at most one output path/);
+    assert.match(extra.stderr, /Usage:/);
+    assert.doesNotMatch(extra.stderr, /\n\s+at /);
+    assert.equal(fs.existsSync(first), false);
+    assert.equal(fs.existsSync(ignored), false);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
   }
 });
 

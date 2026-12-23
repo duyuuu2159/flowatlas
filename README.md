@@ -18,6 +18,8 @@ Double-click **index.html** in the source folder or open a standalone **flowatla
 
 ## Make your own
 
+**Export → CSV** writes a UTF-8 node balance sheet in diagram order. Intermediate deltas are inflow minus outflow; sources and sinks have no delta. Incoming and outgoing references are one-based editor rows, including duplicates. Formula-like labels get a leading apostrophe. Save JSON to reopen the diagram; the balance sheet is not a three-column import file.
+
 - **Examples → Start with blank data** creates a new diagram. **Edit data** changes the current one: add or remove table rows, or switch to **CSV / TSV** and paste. **Open** reads a local CSV, TSV or project JSON. Invalid data leaves the previous diagram intact.
 - Click the title to set a name and unit. In **Design**, change stage captions, choose one of four palettes and tune curvature, opacity, node values and discrepancy markers.
 - Click a ribbon to see its value and original row numbers. Click a bar to highlight its immediate neighbors and inspect inputs and outputs. Drag within the stage to reorder, or use the move buttons. **Reset order** restores first appearance.
