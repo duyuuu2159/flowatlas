@@ -1,3 +1,5 @@
+> **Development has moved.** [Open the maintained project](https://github.com/duyuuu2159/duyu-offline/tree/main/apps/flowatlas). This repository preserves the original versions and history.
+
 # FlowAtlas
 
 [简体中文](README.zh-CN.md) · [Examples](examples/) · [Layout & file format](docs/model.md) · [MIT](LICENSE)
